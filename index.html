@@ -46,7 +46,7 @@
         </div>
         <div>
           <span class="font-extrabold text-lg tracking-tight text-white">HypeSmart <span class="bg-gradient-to-r from-indigo-400 to-cyan-400 bg-clip-text text-transparent">AI</span></span>
-          <span class="hidden xl:inline-block ml-2 text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">Student &amp; Creator Copilot</span>
+          <span id="plan-status-badge" class="hidden sm:inline-block ml-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Free Plan — 3/3 AI Critiques Left</span>
         </div>
       </div>
 
@@ -65,6 +65,18 @@
 
       <!-- Right Action Buttons -->
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Upgrade to Pro / Revenue Model Button -->
+        <button
+          id="open-pricing-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="header-upgrade-label">Upgrade Pro (₹99)</span>
+        </button>
+
         <!-- Mobile Jump to Copilot -->
         <a href="#copilot-panel" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/25 transition-colors">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -200,6 +212,14 @@
                   </svg>
                   <span>Critique in AI Copilot</span>
                 </button>
+
+                <button
+                  id="repurpose-pro-btn"
+                  type="button"
+                  class="flex-1 sm:flex-none px-4 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 font-semibold text-xs sm:text-sm inline-flex items-center justify-center gap-1.5 transition-all cursor-pointer"
+                >
+                  <span>✨ Multi-Platform Repurpose (Pro)</span>
+                </button>
               </div>
             </div>
           </div>
@@ -328,6 +348,55 @@
               <!-- Populated dynamically via JS -->
             </div>
           </div>
+
+          <!-- Monetization Feature: Verified Student Partner Deals (Affiliate Revenue) -->
+          <div class="bg-[#131A2A] rounded-2xl border border-amber-500/30 p-5 sm:p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">Affiliate Monetization Stream</span>
+                <h3 class="text-base font-bold text-white mt-1">Verified Student Partner Deals</h3>
+              </div>
+              <div class="text-right bg-[#0B0F19] px-3 py-1.5 rounded-xl border border-slate-800">
+                <p class="text-[10px] text-slate-400">Simulated Affiliate Revenue</p>
+                <p id="affiliate-earnings-display" class="text-xs font-extrabold text-emerald-400">₹0 earned (0 clicks)</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold text-emerald-400">50% OFF STUDENT</span>
+                  <h4 class="text-sm font-bold text-white mt-0.5">Spotify Premium Student</h4>
+                  <p class="text-[11px] text-slate-400 mt-1">₹59/mo with college ID verification. Partner payout: ₹40/signup.</p>
+                </div>
+                <button type="button" data-partner="Spotify Student" data-comm="40" class="affiliate-claim-btn w-full py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-emerald-500/30 text-xs font-bold transition-colors cursor-pointer">
+                  Claim Deal (Partner Link)
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold text-cyan-400">100% FREE EDU PACK</span>
+                  <h4 class="text-sm font-bold text-white mt-0.5">GitHub + Canva Student</h4>
+                  <p class="text-[11px] text-slate-400 mt-1">Free Pro design &amp; cloud credits via .edu email. Partner payout: ₹75/activation.</p>
+                </div>
+                <button type="button" data-partner="GitHub & Canva Edu" data-comm="75" class="affiliate-claim-btn w-full py-2 rounded-lg bg-cyan-600/20 hover:bg-cyan-600 text-cyan-300 hover:text-white border border-cyan-500/30 text-xs font-bold transition-colors cursor-pointer">
+                  Claim Deal (Partner Link)
+                </button>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold text-indigo-400">25% STUDENT CASHBACK</span>
+                  <h4 class="text-sm font-bold text-white mt-0.5">Notion Plus + AI Bundle</h4>
+                  <p class="text-[11px] text-slate-400 mt-1">Organize semester notes &amp; creator scripts. Partner payout: ₹120/referral.</p>
+                </div>
+                <button type="button" data-partner="Notion Student Bundle" data-comm="120" class="affiliate-claim-btn w-full py-2 rounded-lg bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 text-xs font-bold transition-colors cursor-pointer">
+                  Claim Deal (Partner Link)
+                </button>
+              </div>
+            </div>
+          </div>
         </section>
 
         <!-- --------------------------------------------------------------- -->
@@ -426,6 +495,17 @@
                     <div id="bar-fill-b" class="h-full bg-cyan-400 rounded-full transition-all duration-300" style="width: 50%"></div>
                   </div>
                 </div>
+              </div>
+
+              <!-- Contextual Winner Partner Recommendation Box -->
+              <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Smart Student Partner Match</span>
+                  <p id="winner-partner-copy" class="text-xs text-slate-300 mt-0.5">Compare verified student discounts on Amazon/Flipkart Student Store &amp; Coursera before buying.</p>
+                </div>
+                <button type="button" id="winner-partner-btn" data-partner="Winner Store Offer" data-comm="150" class="affiliate-claim-btn shrink-0 px-3.5 py-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors cursor-pointer">
+                  View Student Deal (+₹150 Est.)
+                </button>
               </div>
             </div>
           </div>
@@ -608,106 +688,155 @@
         <button type="button" data-doctab="deploy-guide" class="doc-tab-btn py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap cursor-pointer">
           (d) Safe GitHub &amp; Vercel Guide
         </button>
+        <button type="button" data-doctab="viva-pitch" class="doc-tab-btn py-3 px-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-amber-300 hover:text-amber-200 whitespace-nowrap cursor-pointer">
+          (e) Business Model Viva Pitch
+        </button>
       </div>
 
       <!-- Modal Panels -->
-      <div class="p-6 overflow-y-auto space-y-4 text-sm text-slate-300 leading-relaxed">
-        <!-- (a) 5-Part Initial Prompt -->
-        <div id="docpanel-five-parts" class="doc-panel space-y-3">
-          <p class="text-xs text-slate-400">Prepared prior to generating code to satisfy Section 2.2 of the Prompt Engineering Final Project Guidelines:</p>
-          <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-            <span class="text-xs font-extrabold uppercase text-indigo-400">1. Role</span>
-            <p class="mt-1 text-slate-200">"Act as a Senior Full-Stack Web Developer and Product Designer specializing in high-utility consumer productivity apps for college students and Gen-Z creators."</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-            <span class="text-xs font-extrabold uppercase text-indigo-400">2. Task</span>
-            <p class="mt-1 text-slate-200">"Create 'HypeSmart AI', a responsive web application combining three interactive student tools—(1) Viral Hook &amp; Script Lab, (2) SubTracker &amp; Student DealFinder, and (3) Weighted Smart Decision Matrix—integrated with a persistent live Gemini AI Copilot."</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-            <span class="text-xs font-extrabold uppercase text-indigo-400">3. Context</span>
-            <p class="mt-1 text-slate-200">"College students and young adults struggle with short-form content ideation, wasted money on forgotten subscriptions, and decision paralysis over tech purchases or career choices. This hub solves all three in one cohesive workflow."</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-            <span class="text-xs font-extrabold uppercase text-indigo-400">4. Constraints</span>
-            <p class="mt-1 text-slate-200">"Use semantic HTML5, Tailwind CSS via CDN, and vanilla ES6 JavaScript in a single self-contained file with a dark-mode aesthetic (#0B0F19). Connect the chatbot to the live Gemini API with input validation, retry logic, error handling, and zero hardcoded API keys."</p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
-            <span class="text-xs font-extrabold uppercase text-indigo-400">5. Output Format</span>
-            <p class="mt-1 text-slate-200">"Deliver a complete, runnable index.html file with a top module switcher, interactive forms and visual progress bars, a persistent side-panel AI Copilot, and a tabbed Prompt &amp; Viva Docs modal."</p>
-          </div>
-        </div>
-
-        <!-- (b) Prompt Refinement Log -->
-        <div id="docpanel-refinements" class="doc-panel hidden space-y-3.5">
-          <p class="text-xs text-slate-400">Documented prompt iterations demonstrating how structured refinement improved application accuracy and UX (Section 2.4):</p>
-
-          <div class="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white">v1 &rarr; v2: Dynamic Tab-Aware Context Injection</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Context Prompting</span>
-            </div>
-            <p class="text-xs text-rose-300"><strong>Before (v1):</strong> Generic chatbot system prompt had no awareness of which module the user was currently editing.</p>
-            <p class="text-xs text-emerald-300"><strong>After (v2):</strong> Updated <code>systemInstruction</code> dynamically on every send to inject the active tab name plus live state (generated script, subscription list, or decision matrix scores).</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white">v2 &rarr; v3: Persona Guardrails &amp; Concise Formatting</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Constraint + Role Prompting</span>
-            </div>
-            <p class="text-xs text-rose-300"><strong>Before (v2):</strong> AI responses were verbose 400-word paragraphs that overflowed the side-panel chat window.</p>
-            <p class="text-xs text-emerald-300"><strong>After (v3):</strong> Constrained the AI persona to reply in under 140 words using crisp bullet points, INR (₹) currency formatting, and actionable next steps.</p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="font-bold text-white">v3 &rarr; v4: Resilient Error &amp; Security Handling</span>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Edge-Case Prompting</span>
-            </div>
-            <p class="text-xs text-rose-300"><strong>Before (v3):</strong> Blank prompts or missing API keys failed silently without user feedback.</p>
-            <p class="text-xs text-emerald-300"><strong>After (v4):</strong> Added client-side length validation, exponential backoff retries, inline error alerts, and a localStorage key drawer so zero secrets are committed to GitHub.</p>
-          </div>
-        </div>
-
-        <!-- (c) 3+ AI Tools Contribution -->
-        <div id="docpanel-ai-tools" class="doc-panel hidden space-y-3.5">
-          <p class="text-xs text-slate-400">Actual division of development tasks across three distinct AI tools (Section 2.3):</p>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-            <div class="p-4 rounded-xl bg-[#0B0F19] border border-indigo-500/30">
-              <p class="font-bold text-indigo-300">1. Google Gemini</p>
-              <p class="text-xs text-slate-300 mt-1.5">Architected the 5-part prompt structure, generated the multi-module Tailwind UI layout, and powers the live <code>gemini-3-flash-preview</code> Copilot API.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#0B0F19] border border-cyan-500/30">
-              <p class="font-bold text-cyan-300">2. Claude / ChatGPT</p>
-              <p class="text-xs text-slate-300 mt-1.5">Refined the weighted decision-matrix normalization math (1–10 criteria weights) and designed realistic Indian student subscription pricing &amp; discount tiers.</p>
-            </div>
-            <div class="p-4 rounded-xl bg-[#0B0F19] border border-emerald-500/30">
-              <p class="font-bold text-emerald-300">3. Cursor / GitHub Copilot</p>
-              <p class="text-xs text-slate-300 mt-1.5">Assisted with DOM event delegation, XSS-safe markdown formatting in the chat stream, and mobile responsive breakpoint testing.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- (d) Safe GitHub & Vercel Deployment Guide -->
-        <div id="docpanel-deploy-guide" class="doc-panel hidden space-y-3">
-          <p class="text-xs text-slate-300">
-            <strong>Rule Compliance (Section 2.6):</strong> Never push API keys to a public GitHub repository. To deploy safely on <strong>Vercel</strong>, add an <code>api/chat.js</code> serverless proxy and store <code>GEMINI_API_KEY</code> in Vercel's Environment Variables:
-          </p>
-          <pre class="p-4 rounded-xl bg-[#0B0F19] border border-slate-800 text-xs text-emerald-300 overflow-x-auto"><code>// api/chat.js (Vercel Serverless Function — keeps API key 100% hidden)
-export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
-  const { contents, systemInstruction } = req.body;
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${process.env.GEMINI_API_KEY}`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents, systemInstruction })
-    }
-  );
-  const data = await response.json();
+          const data = await response.json();
   return res.status(response.status).json(data);
 }</code></pre>
+        </div>
+
+        <!-- (e) Business Model Viva Pitch -->
+        <div id="docpanel-viva-pitch" class="doc-panel hidden space-y-3.5">
+          <div class="p-4 rounded-xl bg-amber-950/30 border border-amber-500/30 space-y-2">
+            <span class="text-xs font-extrabold uppercase text-amber-300">30-Second Viva Pitch (How We Monetize HypeSmart AI)</span>
+            <p class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+              "Sir/Ma'am, HypeSmart AI uses a <strong>Freemium + Affiliate</strong> revenue model built for Indian students. Core tools stay free for viral campus adoption, while we earn through three channels: (1) <strong>Affiliate Commissions</strong> when students claim SaaS deals in SubTracker or buy winning tech gear from the Decision Matrix, (2) a <strong>₹99/month Pro Plan</strong> for unlimited AI critiques and multi-platform scripts, and (3) <strong>B2B Campus Licenses (₹9,999/yr)</strong> sold to college media clubs and entrepreneurship cells."
+            </p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
+              <p class="font-bold text-indigo-300">1. Freemium Pro (₹99/mo)</p>
+              <p class="text-slate-400 mt-1">Even a 4% conversion rate on 10,000 students generates ₹39,600/month recurring revenue.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
+              <p class="font-bold text-emerald-300">2. Partner Affiliates</p>
+              <p class="text-slate-400 mt-1">Zero extra cost to students; ₹40–₹150 commission per verified tool or gear referral.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#0B0F19] border border-slate-800">
+              <p class="font-bold text-cyan-300">3. Campus B2B Licenses</p>
+              <p class="text-slate-400 mt-1">Annual bulk licenses for college fests, E-Cells, and content creator clubs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PRICING, PRO UPGRADE & UNIT ECONOMICS REVENUE MODAL                   -->
+  <!-- ===================================================================== -->
+  <div
+    id="pricing-modal"
+    class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="pricing-modal-title"
+  >
+    <div class="bg-[#131A2A] rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-700 overflow-hidden">
+      <div class="px-6 py-4 bg-[#0B0F19] border-b border-slate-800 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Startup Monetization &amp; Unit Economics</span>
+          <h2 id="pricing-modal-title" class="text-lg font-extrabold text-white">HypeSmart AI Plans &amp; Revenue Simulator</h2>
+        </div>
+        <button
+          id="close-pricing-btn"
+          type="button"
+          class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 flex items-center justify-center text-lg font-bold cursor-pointer"
+          aria-label="Close pricing modal"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-6">
+        <!-- 3 Pricing Tiers -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Free Tier -->
+          <div class="p-5 rounded-2xl bg-[#0B0F19] border border-slate-800 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-slate-400">Starter</span>
+              <h3 class="text-2xl font-extrabold text-white mt-1">₹0 <span class="text-xs font-normal text-slate-400">/ forever</span></h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                <li>✓ 3 AI Copilot critiques per day</li>
+                <li>✓ Full SubTracker &amp; Student ID Deals</li>
+                <li>✓ Weighted Smart Decision Matrix</li>
+              </ul>
+            </div>
+            <button type="button" id="select-free-plan-btn" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 cursor-pointer">
+              Use Free Tier
+            </button>
+          </div>
+
+          <!-- Pro Tier -->
+          <div class="p-5 rounded-2xl bg-gradient-to-b from-indigo-950/60 to-[#0B0F19] border-2 border-indigo-500 flex flex-col justify-between space-y-4 relative">
+            <span class="absolute -top-3 right-4 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-500 text-white uppercase">Most Popular</span>
+            <div>
+              <span class="text-xs font-bold text-indigo-300">HypeSmart Pro</span>
+              <h3 class="text-2xl font-extrabold text-white mt-1">₹99 <span class="text-xs font-normal text-slate-400">/ month</span></h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-200">
+                <li>✓ <strong>Unlimited</strong> AI Copilot critiques</li>
+                <li>✓ 1-Click Multi-Platform Script Repurposer</li>
+                <li>✓ Priority Renewal &amp; Burn-Rate Alerts</li>
+              </ul>
+            </div>
+            <button type="button" id="simulate-pro-upgrade-btn" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-extrabold text-white shadow-lg shadow-indigo-950/60 cursor-pointer">
+              Simulate Pro Upgrade ✨
+            </button>
+          </div>
+
+          <!-- Campus B2B Tier -->
+          <div class="p-5 rounded-2xl bg-[#0B0F19] border border-cyan-500/30 flex flex-col justify-between space-y-4">
+            <div>
+              <span class="text-xs font-bold text-cyan-300">Campus Club / E-Cell</span>
+              <h3 class="text-2xl font-extrabold text-white mt-1">₹9,999 <span class="text-xs font-normal text-slate-400">/ year</span></h3>
+              <ul class="mt-4 space-y-2 text-xs text-slate-300">
+                <li>✓ 150 Student Pro Seats for College Clubs</li>
+                <li>✓ Custom Fest &amp; Hackathon Promo Scripts</li>
+                <li>✓ Shared Club Sponsor Budget Tracker</li>
+              </ul>
+            </div>
+            <button type="button" id="simulate-b2b-btn" class="w-full py-2.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-bold cursor-pointer">
+              Demo Campus Pitch
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Unit Economics & Profit Calculator for Viva -->
+        <div class="p-5 rounded-2xl bg-[#0B0F19] border border-slate-800 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-white">Live Unit Economics &amp; Profit Calculator (For Viva Demo)</h3>
+              <p class="text-xs text-slate-400">Adjust active student users to show Gemini API server costs vs. Pro + Affiliate monthly profit.</p>
+            </div>
+            <span class="px-3 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-xs font-extrabold">
+              Active Students: <span id="ue-users-label">10,000</span>
+            </span>
+          </div>
+
+          <input id="ue-users-slider" type="range" min="1000" max="50000" step="1000" value="10000" class="w-full h-2 bg-slate-800 rounded-lg accent-indigo-500 cursor-pointer" />
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="p-3 rounded-xl bg-[#131A2A] border border-slate-800">
+              <p class="text-[11px] text-slate-400">Pro Subs (4% Conv.)</p>
+              <p id="ue-pro-rev" class="text-base sm:text-lg font-extrabold text-indigo-300 mt-0.5">₹39,600</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#131A2A] border border-slate-800">
+              <p class="text-[11px] text-slate-400">Affiliate Deals (8%)</p>
+              <p id="ue-aff-rev" class="text-base sm:text-lg font-extrabold text-amber-300 mt-0.5">₹64,000</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#131A2A] border border-slate-800">
+              <p class="text-[11px] text-slate-400">Gemini API + Hosting</p>
+              <p id="ue-api-cost" class="text-base sm:text-lg font-extrabold text-rose-400 mt-0.5">-₹8,500</p>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
+              <p class="text-[11px] text-emerald-300">Net Monthly Profit</p>
+              <p id="ue-net-profit" class="text-base sm:text-lg font-extrabold text-emerald-400 mt-0.5">₹95,100/mo</p>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -719,6 +848,45 @@ export default async function handler(req, res) {
   <script>
     (function () {
       'use strict';
+
+      // ===================================================================
+      // MONETIZATION & PLAN STATE (FREEMIUM + AFFILIATE TRACKING)
+      // ===================================================================
+      let isProPlan = false;
+      let freeCritiquesRemaining = 3;
+      let affiliateClicks = 0;
+      let affiliateEarningsINR = 0;
+
+      const planStatusBadge = document.getElementById('plan-status-badge');
+      const headerUpgradeLabel = document.getElementById('header-upgrade-label');
+      const affiliateEarningsDisplay = document.getElementById('affiliate-earnings-display');
+
+      function updatePlanUI() {
+        if (isProPlan) {
+          planStatusBadge.textContent = 'Pro Plan Active ✨ (Unlimited AI)';
+          planStatusBadge.className = 'hidden sm:inline-block ml-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40';
+          headerUpgradeLabel.textContent = 'Pro Active ✨';
+        } else {
+          planStatusBadge.textContent = `Free Plan — ${freeCritiquesRemaining}/3 AI Critiques Left`;
+          planStatusBadge.className = 'hidden sm:inline-block ml-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30';
+          headerUpgradeLabel.textContent = 'Upgrade Pro (₹99)';
+        }
+      }
+
+      function trackAffiliateClick(partnerName, commissionINR) {
+        affiliateClicks += 1;
+        affiliateEarningsINR += Number(commissionINR) || 50;
+        if (affiliateEarningsDisplay) {
+          affiliateEarningsDisplay.textContent = `₹${affiliateEarningsINR.toLocaleString('en-IN')} earned (${affiliateClicks} ${affiliateClicks === 1 ? 'click' : 'clicks'})`;
+        }
+        showToast(`Partner deal opened: ${partnerName} (+₹${commissionINR} est. affiliate commission tracked!)`);
+      }
+
+      document.querySelectorAll('.affiliate-claim-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          trackAffiliateClick(btn.getAttribute('data-partner'), btn.getAttribute('data-comm'));
+        });
+      });
 
       // ===================================================================
       // SHARED UTILITIES & TOAST FEEDBACK
@@ -999,6 +1167,22 @@ export default async function handler(req, res) {
           `Critique my generated short-form script and give me 1 stronger opening hook + 1 retention improvement:\n${latestGeneratedScriptSummary}`
         );
       });
+
+      const repurposeProBtn = document.getElementById('repurpose-pro-btn');
+      if (repurposeProBtn) {
+        repurposeProBtn.addEventListener('click', () => {
+          if (!isProPlan) {
+            pricingModal.classList.remove('hidden');
+            showToast('Multi-Platform Repurposer is a Pro feature — click Simulate Pro Upgrade to unlock!');
+            return;
+          }
+          if (!latestGeneratedScriptSummary) buildHooksAndScript();
+          document.getElementById('copilot-panel').scrollIntoView({ behavior: 'smooth' });
+          handleSendPrompt(
+            `[PRO MULTI-PLATFORM REPURPOSE] Rewrite this exact concept simultaneously into: (1) an Instagram Reel hook, (2) a YouTube Short script, and (3) a LinkedIn post:\n${latestGeneratedScriptSummary}`
+          );
+        });
+      }
 
       // ===================================================================
       // MODULE 2: SUBTRACKER & STUDENT DEALFINDER LOGIC
@@ -1524,6 +1708,17 @@ export default async function handler(req, res) {
           return;
         }
 
+        // Enforce Freemium Daily Critique Limit unless upgraded to Pro
+        if (!isProPlan) {
+          if (freeCritiquesRemaining <= 0) {
+            pricingModal.classList.remove('hidden');
+            showChatError('Free daily limit (3/3 AI critiques) reached! Click "Simulate Pro Upgrade" in the pricing modal to continue.');
+            return;
+          }
+          freeCritiquesRemaining -= 1;
+          updatePlanUI();
+        }
+
         appendChatBubble('user', trimmed);
         chatInput.value = '';
         chatInput.disabled = true;
@@ -1612,8 +1807,68 @@ export default async function handler(req, res) {
       });
 
       // ===================================================================
+      // PRICING & UNIT ECONOMICS MODAL CONTROLS
+      // ===================================================================
+      const pricingModal = document.getElementById('pricing-modal');
+      const openPricingBtn = document.getElementById('open-pricing-btn');
+      const closePricingBtn = document.getElementById('close-pricing-btn');
+      const simulateProUpgradeBtn = document.getElementById('simulate-pro-upgrade-btn');
+      const selectFreePlanBtn = document.getElementById('select-free-plan-btn');
+      const simulateB2bBtn = document.getElementById('simulate-b2b-btn');
+      const ueUsersSlider = document.getElementById('ue-users-slider');
+
+      openPricingBtn.addEventListener('click', () => pricingModal.classList.remove('hidden'));
+      closePricingBtn.addEventListener('click', () => pricingModal.classList.add('hidden'));
+      pricingModal.addEventListener('click', (e) => {
+        if (e.target === pricingModal) pricingModal.classList.add('hidden');
+      });
+
+      simulateProUpgradeBtn.addEventListener('click', () => {
+        isProPlan = true;
+        updatePlanUI();
+        pricingModal.classList.add('hidden');
+        showToast('Upgraded to HypeSmart Pro (₹99/mo)! Unlimited AI critiques unlocked ✨');
+      });
+
+      selectFreePlanBtn.addEventListener('click', () => {
+        isProPlan = false;
+        freeCritiquesRemaining = 3;
+        updatePlanUI();
+        pricingModal.classList.add('hidden');
+        showToast('Switched to Free Plan (3/3 daily AI critiques reset).');
+      });
+
+      simulateB2bBtn.addEventListener('click', () => {
+        pricingModal.classList.add('hidden');
+        document.getElementById('copilot-panel').scrollIntoView({ behavior: 'smooth' });
+        handleSendPrompt('Draft a 4-bullet pitch email to sell a ₹9,999/year HypeSmart Campus License to our college Media Club & E-Cell.');
+      });
+
+      function updateUnitEconomics() {
+        const users = Number(ueUsersSlider.value) || 10000;
+        const proUsers = Math.round(users * 0.04); // 4% conversion to ₹99/mo
+        const proRevenue = proUsers * 99;
+        const affiliateUsers = Math.round(users * 0.08); // 8% claim partner deals at ₹80 avg commission
+        const affiliateRevenue = affiliateUsers * 80;
+        const apiAndHostingCost = Math.round(users * 0.85); // ₹0.85/user/mo Gemini Flash + Vercel
+        const netProfit = proRevenue + affiliateRevenue - apiAndHostingCost;
+
+        document.getElementById('ue-users-label').textContent = users.toLocaleString('en-IN');
+        document.getElementById('ue-pro-rev').textContent = `₹${proRevenue.toLocaleString('en-IN')}`;
+        document.getElementById('ue-aff-rev').textContent = `₹${affiliateRevenue.toLocaleString('en-IN')}`;
+        document.getElementById('ue-api-cost').textContent = `-₹${apiAndHostingCost.toLocaleString('en-IN')}`;
+        document.getElementById('ue-net-profit').textContent = `₹${netProfit.toLocaleString('en-IN')}/mo`;
+      }
+
+      if (ueUsersSlider) {
+        ueUsersSlider.addEventListener('input', updateUnitEconomics);
+        updateUnitEconomics();
+      }
+
+      // ===================================================================
       // INITIALIZE APP ON LOAD
       // ===================================================================
+      updatePlanUI();
       refreshKeyStatus();
       renderCopilotChips();
       buildHooksAndScript();
